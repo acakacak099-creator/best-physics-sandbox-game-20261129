@@ -1,0 +1,152 @@
+/* Tumbang Lab — toolbar, HUD and overlay styling. No external assets. */
+html, body {
+  margin: 0;
+  height: 100%;
+  overflow: hidden;
+  background: #1d2733;
+  font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+  color: #1d2733;
+}
+#topbar {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  height: 46px;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 0 14px;
+  background: linear-gradient(#2b3a4d, #22303f);
+  color: #fff;
+  z-index: 10;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.35);
+}
+#brand { font-size: 19px; white-space: nowrap; }
+#brand .tagline { font-size: 12px; color: #b8c6d6; font-weight: normal; }
+#hud { margin-left: auto; display: flex; gap: 8px; }
+.hud-chip {
+  background: #16202c;
+  border: 1px solid #44566b;
+  border-radius: 999px;
+  padding: 4px 12px;
+  font-size: 13px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+.hud-chip.mode { background: #2b7a3d; border-color: #57a86b; }
+#toolbar {
+  position: fixed;
+  top: 54px; left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  gap: 6px;
+  padding: 6px;
+  background: rgba(255, 248, 234, 0.96);
+  border: 2px solid #2b3a4d;
+  border-radius: 14px;
+  z-index: 10;
+  box-shadow: 0 4px 14px rgba(0,0,0,0.3);
+}
+.tool-btn {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-width: 62px;
+  padding: 5px 4px 4px;
+  background: #fff;
+  border: 2px solid #c9b896;
+  border-radius: 10px;
+  cursor: pointer;
+  font-family: inherit;
+  color: #1d2733;
+}
+.tool-btn:hover { border-color: #2b7a3d; background: #f2ffe9; }
+.tool-btn.active { background: #ffe9a8; border-color: #e8a13c; box-shadow: 0 0 0 2px #e8a13c33; }
+.tool-btn.danger:hover { border-color: #b3261e; background: #ffe9e7; }
+.tool-icon { font-size: 20px; line-height: 1; }
+.tool-name { font-size: 12px; font-weight: 700; margin-top: 2px; }
+.tool-key {
+  font-size: 10px;
+  color: #7a6a4d;
+  background: #f0e6cf;
+  border-radius: 4px;
+  padding: 0 5px;
+  margin-top: 2px;
+}
+.toolbar-sep { width: 2px; background: #c9b896; margin: 4px 2px; }
+#mission-bar {
+  position: fixed;
+  top: 118px; left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 6px 12px;
+  background: rgba(255, 248, 234, 0.95);
+  border: 2px solid #2b3a4d;
+  border-radius: 999px;
+  z-index: 10;
+  font-size: 13px;
+  max-width: 96vw;
+  box-shadow: 0 4px 14px rgba(0,0,0,0.25);
+}
+#mission-bar label { font-weight: 700; }
+#mission-select {
+  font: inherit;
+  padding: 3px 6px;
+  border-radius: 8px;
+  border: 2px solid #c9b896;
+  background: #fff;
+}
+#mission-name { font-weight: 800; }
+#mission-hint { color: #5a6a7a; max-width: 420px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+#mission-bar .spacer { flex: 1; }
+.action-btn {
+  font: inherit;
+  font-weight: 700;
+  padding: 6px 12px;
+  border-radius: 999px;
+  border: 2px solid #2b3a4d;
+  background: #fff;
+  cursor: pointer;
+  white-space: nowrap;
+}
+.action-btn:hover { background: #ffe9a8; }
+#play-btn { background: #2b7a3d; color: #fff; border-color: #2b7a3d; }
+#play-btn:hover { background: #35924a; }
+#game {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  touch-action: none;
+  cursor: crosshair;
+}
+#status {
+  position: absolute;
+  width: 1px; height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+#help-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(20, 26, 34, 0.6);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 20;
+}
+#help-overlay.hidden { display: none; }
+#help-card {
+  background: #fff8ea;
+  border: 3px solid #2b3a4d;
+  border-radius: 18px;
+  padding: 22px 28px;
+  max-width: 560px;
+  box-shadow: 0 10px 40px rgba(0,0,0,0.45);
+}
+#help-card h2 { margin: 0 0 10px; }
+#help-card ul { padding-left: 20px; line-height: 1.55; }
+#help-card li { margin-bottom: 4px; }

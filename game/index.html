@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tumbang Lab — Sandbox Fisika</title>
+<link rel="stylesheet" href="./style.css">
+</head>
+<body>
+<div id="topbar">
+  <div id="brand">🧱 <strong>Tumbang Lab</strong> <span class="tagline">sandbox fisika — bangun, mainkan, runtuhkan</span></div>
+  <div id="hud">
+    <span id="hud-score" class="hud-chip">Skor 0</span>
+    <span id="hud-time" class="hud-chip">Waktu 90 dtk</span>
+    <span id="hud-parts" class="hud-chip">Bagian 0 · Bom 3</span>
+    <span id="mode-label" class="hud-chip mode">MEMBANGUN</span>
+  </div>
+</div>
+<div id="toolbar" aria-label="Toolbar alat bangun"></div>
+<div id="mission-bar">
+  <label for="mission-select">Misi:</label>
+  <select id="mission-select"></select>
+  <span id="mission-name"></span>
+  <span id="mission-hint" title="Arahkan kursor ke sini untuk membaca petunjuk misi selengkapnya"></span>
+  <span class="spacer"></span>
+  <button id="play-btn" class="action-btn">▶ Main</button>
+  <button id="restart-btn" class="action-btn">↻ Restart</button>
+  <button id="sound-btn" class="action-btn">🔊 Suara</button>
+  <button id="help-btn" class="action-btn">? Bantuan</button>
+</div>
+<canvas id="game" aria-label="Tumbang Lab: sandbox fisika. Bangun struktur dari balok, papan dan roda, lalu mainkan dan runtuhkan."></canvas>
+<p id="status" role="status" aria-live="polite"></p>
+<div id="help-overlay" class="hidden">
+  <div id="help-card">
+    <h2>Cara Main — Tumbang Lab</h2>
+    <p><strong>Tujuan:</strong> selesaikan misi dengan meruntuhkan, menjembatani, atau menjatuhkan peti bintang ⭐.</p>
+    <ul>
+      <li><strong>Alat 1–9:</strong> Pindah, Balok, Bola, Papan, Roda, Pin, Tali, Bom, Hapus.</li>
+      <li><strong>Klik</strong> untuk meletakkan bagian. <strong>R</strong> memutar bayangan bagian.</li>
+      <li><strong>SPASI</strong> mulai / jeda fisika. <strong>C</strong> membersihkan semua bagian.</li>
+      <li><strong>Seret</strong> bagian saat bermain untuk melemparnya.</li>
+      <li><strong>Pin:</strong> klik dua bagian untuk menyambung. Pin merah = hampir putus!</li>
+      <li><strong>Tali:</strong> klik dua titik untuk menggantung tali.</li>
+      <li><strong>Bom:</strong> klik untuk meledak (3 bom per misi).</li>
+    </ul>
+    <p>Misi: <strong>Runtuhkan Menara</strong> — jatuhkan peti bintang ke tanah. <strong>Jembatan Maut</strong> — antar bola ke zona hijau. <strong>Ketapel Bintang</strong> — jatuhkan ketiga peti dari panggung. Mode <strong>Bebas</strong> tanpa batas waktu.</p>
+    <button id="help-close" class="action-btn">Tutup (Esc)</button>
+  </div>
+</div>
+<script type="module" src="./src/main.js"></script>
+</body>
+</html>
